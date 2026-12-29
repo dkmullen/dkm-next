@@ -1,17 +1,20 @@
+/* Ported from the original main.css and its section sheets (writing, books,
+   favorites, other-favorites, portfolio). Class names are shared across pages,
+   so they live in one file. Portfolio styles were dropped with that page. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --warn: red;
+  --main-bg-color: #1e3859;
+  --link: #447dc7;
+  --link-hover: #a9bfdc;
+  --standard-fill: rgba(0, 0, 0, 0.089);
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
+* {
+  box-sizing: border-box;
+  font-family: var(--font-mono);
+  font-weight: 300;
 }
 
 html,
@@ -20,30 +23,586 @@ body {
   overflow-x: hidden;
 }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+html {
+  font-synthesis: none;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* Theme: the class lives on <html>, set by the script in layout.tsx. */
+html.dark,
+html.dark body {
+  background-color: black;
+  color: white;
+  color-scheme: dark;
+}
+html.light,
+html.light body {
+  background-color: white;
+  color: black;
+  color-scheme: light;
+}
+
+body {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+}
+
+li {
+  list-style: none;
+  line-height: 1.15;
+}
+
+strong {
+  font-weight: 700;
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+  color: var(--link);
+  font-weight: bold;
+}
+a:hover {
+  color: var(--link-hover);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* ---------- Navigation ---------- */
+
+.navbar-wrapper {
+  width: 100%;
+  background-color: var(--main-bg-color);
+}
+.navbar {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  color: white;
+  height: 100px;
+  align-items: center;
+}
+.navbar a {
+  color: white;
+}
+.logo {
+  width: 30%;
+  text-align: left;
+  font-size: 3rem;
+  margin-left: 1rem;
+}
+.menu {
+  display: flex;
+  flex-direction: row;
+  width: 70%;
+  justify-content: flex-end;
+  align-items: center;
+}
+.menu-item {
+  margin: 0 1.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+}
+.menu-item.active {
+  border-bottom: 1px solid white;
+}
+.menu-item:hover {
+  color: lightgray;
+  cursor: pointer;
+}
+.menu a {
+  display: inline-flex;
+  align-items: center;
+}
+.theme-link {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.theme-link img {
+  display: block;
+}
+.menu-icon-wrapper {
+  display: none;
+}
+.menu-icon-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+}
+.menu-icon {
+  margin-right: 1rem;
+  display: block;
+}
+
+/* ---------- Layout ---------- */
+
+.content-wrapper {
+  width: 90%;
+  max-width: 1100px;
+  margin: 2rem auto;
+}
+.headline {
+  margin-bottom: 2rem;
+}
+.headline h1,
+.headline h2,
+.headline p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.article-headline {
+  margin-top: 2rem;
+}
+.article-headline hr {
+  margin-top: 1rem;
+  max-width: 800px;
+  opacity: 0.5;
+}
+.link-section {
+  margin-bottom: 2rem;
+}
+.front-page-content {
+  max-width: 800px;
+  margin: auto;
+}
+.left {
+  text-align: left;
+}
+.center {
+  text-align: center;
+  font-weight: 700;
+}
+.tagline {
+  font-size: medium;
+}
+.smaller {
+  font-size: small;
+}
+.aside {
+  font-size: smaller;
+  color: black;
+}
+html.dark .aside {
+  color: white;
+}
+.social-link {
+  font-size: small;
+  margin-right: 10px;
+}
+
+/* External links get the "open in new" icon. */
+a[target='_blank']::after {
+  content: url('/assets/images/icons/open-in-new.svg');
+  margin: 0 3px 0 5px;
+}
+
+/* ---------- Home: quote ---------- */
+
+#random-quote {
+  max-width: 500px;
+  margin: auto;
+  background: var(--main-bg-color);
+  color: white;
+  padding: 1px 4px;
+  border-radius: 8px;
+  font-size: smaller;
+}
+
+/* ---------- Writing ---------- */
+
+.article-wrapper p,
+.article-wrapper a,
+.article-wrapper h1,
+.article-wrapper h2,
+.article-wrapper h3,
+.article-wrapper h4,
+.article-wrapper h5,
+.article-wrapper h6,
+.article-wrapper em,
+.article-wrapper li,
+.article-wrapper strong,
+.article-wrapper blockquote {
+  width: 90%;
+  max-width: 800px;
+  margin: 2rem auto;
+  text-align: left;
+}
+.article-wrapper p,
+.article-wrapper a,
+.article-wrapper li {
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+.article-wrapper ul {
+  margin-left: 30px;
+}
+.article-wrapper li {
+  list-style: disc;
+}
+.article-wrapper blockquote {
+  margin: 8px auto;
+  padding-left: 1rem;
+  border-left: 1px solid;
+  font-style: italic;
+  font-size: 1.3rem;
+}
+.writing-contents {
+  max-width: 768px;
+  margin: auto;
+  background-color: var(--standard-fill);
+  padding: 1rem;
+}
+.blockquote {
+  margin: 8px 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid;
+  font-style: italic;
+}
+
+/* ---------- Books ---------- */
+
+.book-wrapper {
+  display: inline-flex;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid lightgray;
+}
+.book-image,
+.book-description {
+  display: inline-block;
+}
+.book-image img {
+  height: auto;
+  max-width: 200px;
+}
+.book-description {
+  text-align: left;
+  max-width: 700px;
+  padding: 0 1rem;
+}
+.star-wrapper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.stars {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+.blue_star {
+  height: 24px;
+  width: auto;
+}
+
+@media (max-width: 869px) {
+  .book-description {
+    font-size: 15px;
+  }
+}
+@media (max-width: 719px) {
+  .book-description {
+    grid-area: description;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+  .book-image {
+    grid-area: image;
+  }
+  .book-image img {
+    max-width: 100%;
+  }
+  .book-wrapper {
+    display: grid;
+    grid-template-areas:
+      'image'
+      'description';
+  }
+}
+
+/* ---------- Favorite things: music ---------- */
+
+.card-wrapper {
+  max-width: 480px;
+  margin-bottom: 2rem;
+  background-color: var(--standard-fill);
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0);
+}
+.card-wrapper:hover {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+html.dark .card-wrapper:hover {
+  border-color: white;
+}
+#music-grid {
+  display: grid;
+  width: 90vw;
+  max-width: 976px;
+  grid-template-columns: repeat(2, 50%);
+  grid-template-rows: auto;
+  grid-gap: 16px;
+  margin: auto;
+}
+img.video-thumbnail {
+  width: 100%;
+  height: auto;
+  max-width: 480px;
+}
+.video-description {
+  padding: 10px;
+}
+html.dark .video-description {
+  color: white;
+}
+#music-grid a,
+#music-grid a:hover {
+  color: black;
+}
+html.dark #music-grid a,
+html.dark #music-grid a:hover {
+  color: white;
+}
+
+@media (max-width: 767px) {
+  .video-description {
+    font-size: 14px;
+  }
+}
+@media (max-width: 699px) {
+  #music-grid {
+    grid-template-columns: 100%;
+    max-width: 480px;
+  }
+}
+
+/* ---------- Favorite things: other ---------- */
+
+section {
+  max-width: 850px;
+  margin: auto;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid lightgray;
+}
+.item-image,
+.item-description {
+  display: inline-block;
+}
+.section-title {
+  font-size: 2rem;
+  margin-top: 0;
+}
+.item-description {
+  text-align: left;
+  max-width: 700px;
+  padding: 0 1rem;
+}
+.item-wrapper {
+  display: inline-flex;
+}
+.border-thick {
+  border: 3px solid #9b1921;
+  border-radius: 5px;
+}
+
+@media (max-width: 719px) {
+  .item-description {
+    grid-area: description;
+    text-align: center;
+  }
+  .item-image {
+    grid-area: image;
+  }
+  .item-image img {
+    max-width: 100%;
+  }
+  .item-wrapper {
+    display: grid;
+    grid-template-areas:
+      'image'
+      'description';
+  }
+}
+
+/* ---------- Contact form ---------- */
+
+input {
+  height: 40px;
+  width: 400px;
+}
+.input {
+  border-radius: 5px;
+  border: none;
+  background: #efefef;
+  margin-bottom: 1rem;
+  padding: 0 10px;
+}
+html.dark .input {
+  background: rgb(51, 51, 51);
+  color: white;
+}
+.textarea {
+  padding: 10px;
+}
+.button.primary {
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  color: white;
+  background-color: var(--main-bg-color);
+  border-radius: 5px;
+  font-size: 1rem;
+}
+button:hover {
+  cursor: pointer;
+}
+.pressed {
+  background-color: #5d7697 !important;
+}
+button.disabled,
+button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+#email-error-message {
+  color: var(--warn);
+  font-size: small;
+  margin-top: -10px;
+}
+.error-text {
+  font-size: small;
+  color: var(--warn);
+}
+.error-sending-message {
+  margin-top: 1rem;
+}
+.message-received {
+  margin-top: 1rem;
+}
+.show {
+  visibility: visible;
+}
+.hide {
+  visibility: hidden;
+}
+
+/* Progress indicator: three asterisks that light up in turn while sending. */
+#progress-bar {
+  margin-top: 1rem;
+  margin-bottom: -8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+#progress-bar.visible {
+  opacity: 1;
+}
+#progress-bar .indicator {
+  color: #a9bfdc;
+  animation: progress-dot 1.5s linear infinite;
+}
+#progress-bar .indicator:nth-child(2) {
+  animation-delay: 0.5s;
+}
+#progress-bar .indicator:nth-child(3) {
+  animation-delay: 1s;
+}
+@keyframes progress-dot {
+  0%,
+  33% {
+    color: var(--main-bg-color);
+  }
+  34%,
+  100% {
+    color: #a9bfdc;
+  }
+}
+
+/* ---------- Mobile navigation ---------- */
+
+@media (max-width: 839px) {
+  .logo {
+    font-size: 2.5rem;
+  }
+  .menu-item {
+    font-size: 0.8rem;
+    margin-right: 1rem;
+  }
+}
+
+@media (max-width: 649px) {
+  .menu-icon-wrapper {
+    width: 70%;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .menu {
+    display: flex;
+    opacity: 0;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    background-color: #5b7ba6e5;
+    width: 60%;
+    position: absolute;
+    right: 0;
+    top: 100px;
+    z-index: -1;
+    transition: 0.4s ease all;
+    pointer-events: none;
+  }
+  .menu.show {
+    opacity: 1;
+    z-index: 2;
+    pointer-events: auto;
+  }
+  .menu a,
+  .menu .theme-link {
+    display: flex;
+    margin: 0;
+    padding: 1rem;
+    font-size: 1.2rem;
+  }
+  .menu-item.active {
+    border-bottom: unset;
+  }
+  .menu-item:hover {
+    background-color: #5b7ba6;
+    cursor: pointer;
+    color: white;
+  }
+  input,
+  textarea {
+    max-width: 85%;
+  }
+}
+
+@media (max-width: 499px) {
+  .headline {
+    font-size: 1rem;
+  }
+  .logo {
+    font-size: 1.75rem;
+  }
+  body {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 899px) {
+  .column {
+    flex: 50%;
+    max-width: 43%;
   }
 }

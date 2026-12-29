@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dkmullen.com (Next.js)
 
-## Getting Started
+The personal site of Dennis Mullen, rebuilt in Next.js (App Router, TypeScript, no Tailwind). The original static HTML version lives in `~/Code/dkm`.
 
-First, run the development server:
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No environment variables are required. Two optional overrides exist for pointing the app at other endpoints:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Default | Used by |
+| --- | --- | --- |
+| `QUOTE_API_URL` | the existing quote endpoint | random quote on the home page |
+| `CONTACT_API_URL` | the existing contact endpoint | contact form |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Layout
 
-## Learn More
+```
+content/writing/          articles as Markdown with frontmatter (title, tagline, date)
+src/app/                  routes
+  page.tsx                home: quote, writing list, Misc links
+  writing/                index and [...slug] article pages
+  books/ favorite-things/ other-favorites/ contact/
+  rss.xml/route.ts        RSS feed built from the articles
+  sitemap.ts robots.ts manifest.ts
+  layout.tsx              shell, metadata, no-flash theme script
+  globals.css             the ported stylesheet
+src/components/           nav (with theme toggle), article list, random quote
+src/data/                 books, music and other favorites as typed data
+src/lib/                  content loader, Markdown rendering, config
+src/fonts/                Roboto Mono Light (the only face the original used)
+public/                   images, icons, resume PDF
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Writing an article
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add a Markdown file under `content/writing/<section>/<slug>.md`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```markdown
+---
+title: "The Title"
+tagline: "Optional one-line summary"
+date: 2026-12-28
+---
 
-## Deploy on Vercel
+Body in Markdown.
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The file's path becomes its URL (`/writing/<section>/<slug>`), so keep slugs stable. The writing index, sitemap and RSS feed are generated from the files, so there is nothing else to update.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How the pieces run
+
+- **Mostly static:** articles, books, favorites and the writing index are rendered at build time.
+- **Per request:** the home page's random quote is fetched on the server for each visit and streamed in after the static shell.
+- **Contact form:** a server action validates the submission and forwards it to the contact endpoint. The client never talks to the API directly.
+- **Theme:** dark by default; the choice is stored in a `dkm-theme` cookie and applied before first paint.
+- **Redirects:** old `*.html` URLs redirect to their new paths (see `next.config.ts`).
+- **RSS:** the old `.html` URLs are kept as feed item IDs, so feed readers don't show existing posts as new.

@@ -1,69 +1,70 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import ArticleList from '@/components/ArticleList';
+import RandomQuote from '@/components/RandomQuote';
+import { getAllArticles } from '@/lib/content';
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: 'Dennis Mullen',
+  alternates: { canonical: '/' },
+};
+
+export default function HomePage() {
+  const articles = getAllArticles();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="front-page-content">
+      <div className="headline">
+        <h1>Dennis Mullen</h1>
+        <p className="smaller">East Tennessee, USA</p>
+      </div>
+
+      <Suspense fallback={<div id="random-quote">Random quote on the way...</div>}>
+        <RandomQuote />
+      </Suspense>
+
+      <hr style={{ marginTop: '2em' }} />
+      <div className="link-section" style={{ marginBottom: '100px' }}>
+        <div className="headline center article-headline">
+          <div className="headline">
+            <h2>Writing</h2>
+            <p className="smaller">
+              A few of my thoughts, most of which are also online at{' '}
+              <a href="https://medium.com/@dkmullen_74695" target="_blank" rel="noopener noreferrer">
+                Medium
+              </a>
+              .
+            </p>
+          </div>
         </div>
-        <div className={styles.ctas}>
+
+        <ArticleList articles={articles} />
+        <p className="smaller">
+          <Link href="/writing">All writing</Link>
+        </p>
+
+        <hr />
+        <h2>Misc</h2>
+        <p>
           <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+            href="https://medium.com/@dkmullen_74695/do-we-ask-too-much-from-work-5443e7ef6e03?sk=8faf0b88f6b73ace8bf2e6245631abe1"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            Do we ask too much from work?
           </a>
+        </p>
+        <p>
           <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+            href="https://medium.com/@dkmullen_74695/facing-unendurable-truths-e7a3fdf01012?sk=07a1c8bf1caee748c07e6aaf0ea76702"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Documentation
+            Facing unendurable truths
           </a>
-        </div>
-      </main>
+        </p>
+      </div>
     </div>
   );
 }
