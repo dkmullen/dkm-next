@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { formatDate, getAllArticles, getArticle, isoDate } from '@/lib/content';
 
@@ -20,7 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-export default async function ArticlePage({ params }: { params: Promise<Params> }) {
+export default function ArticlePage({ params }: { params: Promise<Params> }) {
+  return (
+    <Suspense fallback={<div className="article-wrapper" aria-busy="true" />}>
+      <ArticleContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ArticleContent({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) notFound();

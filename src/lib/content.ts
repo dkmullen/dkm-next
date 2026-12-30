@@ -3,10 +3,8 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { renderMarkdown } from './markdown';
 
-const CONTENT_DIR = path.join(process.cwd(), 'content', 'writing');
-
 export type Article = {
-  /** Path segments under /writing, e.g. ["faith-journey", "sunday-truth"]. */
+  /** Path segments under the collection's URL base, e.g. ["faith-journey", "sunday-truth"]. */
   slug: string[];
   /** Site path, e.g. "/writing/faith-journey/sunday-truth". */
   href: string;
@@ -17,6 +15,26 @@ export type Article = {
   html: string;
 };
 
+type Collection = {
+  dir: string;
+  /** URL prefix for entries, e.g. "/writing". */
+  base: string;
+  /** Rewrite "./dec2.md" style links to site paths. Only the trip posts use them. */
+  rewriteMdLinks: boolean;
+};
+
+const WRITING: Collection = {
+  dir: path.join(process.cwd(), 'content', 'writing'),
+  base: '/writing',
+  rewriteMdLinks: false,
+};
+
+const NZ_TRIP: Collection = {
+  dir: path.join(process.cwd(), 'content', 'nz-trip'),
+  base: '/travel/nz-trip',
+  rewriteMdLinks: true,
+};
+
 function listMarkdownFiles(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
@@ -25,35 +43,53 @@ function listMarkdownFiles(dir: string): string[] {
   });
 }
 
-function readArticle(file: string): Article {
+function readEntry(file: string, collection: Collection): Article {
   const raw = fs.readFileSync(file, 'utf8');
   const { data, content } = matter(raw);
-  const relative = path.relative(CONTENT_DIR, file).replace(/\.md$/, '');
+  const relative = path.relative(collection.dir, file).replace(/\.md$/, '');
   const slug = relative.split(path.sep);
 
   if (!data.title || !data.date) {
     throw new Error(`${file} needs "title" and "date" in its frontmatter`);
   }
 
+  const body = collection.rewriteMdLinks
+    ? content.replace(/\]\(\.\/([\w-]+)\.md\)/g, `](${collection.base}/$1)`)
+    : content;
+
   return {
     slug,
-    href: `/writing/${slug.join('/')}`,
+    href: `${collection.base}/${slug.join('/')}`,
     title: String(data.title),
     tagline: data.tagline ? String(data.tagline) : '',
     date: new Date(data.date),
-    html: renderMarkdown(content),
+    html: renderMarkdown(body),
   };
+}
+
+/** All entries in a collection, newest first. */
+function loadCollection(collection: Collection): Article[] {
+  return listMarkdownFiles(collection.dir)
+    .map((file) => readEntry(file, collection))
+    .sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
 /** All articles, newest first. */
 export function getAllArticles(): Article[] {
-  return listMarkdownFiles(CONTENT_DIR)
-    .map(readArticle)
-    .sort((a, b) => b.date.getTime() - a.date.getTime());
+  return loadCollection(WRITING);
 }
 
 export function getArticle(slug: string[]): Article | undefined {
   return getAllArticles().find((a) => a.slug.join('/') === slug.join('/'));
+}
+
+/** NZ trip posts, oldest first (the order of the trip). */
+export function getTripPosts(): Article[] {
+  return loadCollection(NZ_TRIP).reverse();
+}
+
+export function getTripPost(slug: string[]): Article | undefined {
+  return getTripPosts().find((a) => a.slug.join('/') === slug.join('/'));
 }
 
 /** e.g. "October 14, 2026". Uses UTC so the date never shifts by a day. */
