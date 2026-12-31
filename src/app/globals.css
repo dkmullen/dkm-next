@@ -553,7 +553,7 @@ button:disabled {
     flex-direction: column;
     align-items: stretch;
     text-align: left;
-    background-color: #5b7ba6e5;
+    background-color: var(--main-bg-color);
     width: 60%;
     position: absolute;
     right: 0;
@@ -561,6 +561,7 @@ button:disabled {
     z-index: -1;
     transition: 0.4s ease all;
     pointer-events: none;
+    border-top: 1px solid
   }
   .menu.show {
     opacity: 1;
@@ -578,7 +579,7 @@ button:disabled {
     border-bottom: unset;
   }
   .menu-item:hover {
-    background-color: #5b7ba6;
+    background-color: #7caae7;
     cursor: pointer;
     color: white;
   }

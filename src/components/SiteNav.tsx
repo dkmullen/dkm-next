@@ -46,17 +46,31 @@ export default function SiteNav() {
         <div className="logo">
           <Link href="/">dkmullen.com</Link>
         </div>
-        <nav className={`menu${open ? ' show' : ''}`} id="menu" aria-label="Main" onClick={() => setOpen(false)}>
-          <Link href="/favorite-things" className={itemClass('/favorite-things', '/books', '/other-favorites')}>
+        <nav
+          className={`menu${open ? " show" : ""}`}
+          id="menu"
+          aria-label="Main"
+          onClick={() => setOpen(false)}
+        >
+          <Link
+            href="/favorite-things"
+            className={itemClass(
+              "/favorite-things",
+              "/books",
+              "/other-favorites",
+            )}
+          >
             Favorite Things
           </Link>
-          <Link href="/contact" className={itemClass('/contact')}>
+          {/* <Link href="/contact" className={itemClass("/contact")}>
             Contact Me
+          </Link> */}
+          <Link href="/travel/nz-trip" className={itemClass("/travel/nz-trip")}>
+            New Zealand Notes
           </Link>
-          <Link href="/rss.xml" aria-label="RSS feed">
+          <Link href="/rss.xml" aria-label="RSS feed" className="menu-item">
             <Image
               src="/assets/images/icons/rss_feed_36dp.svg"
-              className="menu-item"
               width={24}
               height={24}
               alt="rss icon"
@@ -66,11 +80,15 @@ export default function SiteNav() {
           <button
             type="button"
             className="menu-item theme-link"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label="Toggle light and dark theme"
           >
             <Image
-              src={theme === 'dark' ? '/assets/images/icons/weather-sunny.svg' : '/assets/images/icons/weather-night.svg'}
+              src={
+                theme === "dark"
+                  ? "/assets/images/icons/weather-sunny.svg"
+                  : "/assets/images/icons/weather-night.svg"
+              }
               width={24}
               height={24}
               alt=""
