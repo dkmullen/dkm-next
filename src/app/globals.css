@@ -238,7 +238,7 @@ a[target='_blank']::after {
 .article-wrapper p,
 .article-wrapper a,
 .article-wrapper li {
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 400;
 }
 .article-wrapper ul {
@@ -253,6 +253,29 @@ a[target='_blank']::after {
   border-left: 1px solid;
   font-style: italic;
   font-size: 1.3rem;
+}
+/* Photos: a figure with the image and an optional caption. */
+.article-wrapper figure.photo {
+  width: 90%;
+  max-width: 800px;
+  margin: 2rem auto;
+  text-align: center;
+}
+.article-wrapper figure.photo a {
+  display: block;
+  width: auto;
+  margin: 0;
+  font-size: inherit;
+}
+.article-wrapper figure.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.article-wrapper figure.photo figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  font-style: italic;
 }
 .writing-contents {
   max-width: 768px;

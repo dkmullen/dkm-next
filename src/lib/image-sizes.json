@@ -1,0 +1,74 @@
+{
+  "/assets/images/books/age-of-wonder.jpg": {
+    "width": 200,
+    "height": 302
+  },
+  "/assets/images/books/cats_cradle.jpg": {
+    "width": 328,
+    "height": 499
+  },
+  "/assets/images/books/conrad.jpg": {
+    "width": 313,
+    "height": 499
+  },
+  "/assets/images/books/frankl.jpg": {
+    "width": 324,
+    "height": 499
+  },
+  "/assets/images/books/gatsby.jpg": {
+    "width": 328,
+    "height": 500
+  },
+  "/assets/images/books/marlantes.jpg": {
+    "width": 328,
+    "height": 500
+  },
+  "/assets/images/books/shoeless.jpg": {
+    "width": 375,
+    "height": 500
+  },
+  "/assets/images/nz-trip/backyard_garden.jpeg": {
+    "width": 1600,
+    "height": 1034
+  },
+  "/assets/images/nz-trip/damon_and_brad.jpeg": {
+    "width": 1600,
+    "height": 1200
+  },
+  "/assets/images/nz-trip/fish_eating_flowers.jpeg": {
+    "width": 1600,
+    "height": 1004
+  },
+  "/assets/images/nz-trip/kingston_from_the_air.jpeg": {
+    "width": 1200,
+    "height": 805
+  },
+  "/assets/images/nz-trip/pigeon_mt_park.jpeg": {
+    "width": 1600,
+    "height": 959
+  },
+  "/assets/images/portfolio/ace-combined.jpg": {
+    "width": 900,
+    "height": 408
+  },
+  "/assets/images/portfolio/ace-mobile.jpg": {
+    "width": 389,
+    "height": 733
+  },
+  "/assets/images/portfolio/lb-combined.jpg": {
+    "width": 900,
+    "height": 408
+  },
+  "/assets/images/portfolio/lb-mobile.jpg": {
+    "width": 389,
+    "height": 733
+  },
+  "/assets/images/portfolio/lovely_b-700.jpg": {
+    "width": 700,
+    "height": 550
+  },
+  "/assets/images/red-hand-files.jpg": {
+    "width": 289,
+    "height": 479
+  }
+}

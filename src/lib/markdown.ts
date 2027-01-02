@@ -5,11 +5,13 @@ import remarkRehype from 'remark-rehype';
 import rehypeSlug from 'rehype-slug';
 import rehypeExternalLinks from 'rehype-external-links';
 import rehypeStringify from 'rehype-stringify';
+import rehypeFigures from './rehype-figures';
 
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(remarkRehype)
+  .use(rehypeFigures)
   .use(rehypeSlug)
   .use(rehypeExternalLinks, {
     target: '_blank',
